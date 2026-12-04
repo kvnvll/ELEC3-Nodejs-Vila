@@ -1,61 +1,57 @@
-﻿# ELEC3-NodeJS-Vila
+﻿# ELEC3-Nodejs-Vila
 
 **Full Name:** Kevin V. Vila  
 **Section:** IV-BSIT C  
-**Course Code:** ELEC 3 - Node.js  
-**Course Title:** Node.js Programming
+**Course Code:** ELEC 3  
+**Course Title:** Node.js
 
 ---
 
-## Set 1 Activities
+## Activities Overview
+
+### Set 1
 
 | Activity | Description | Folder |
 |---|---|---|
-| N1 | Node.js Setup | `set1/n1-setup` |
-| N2 | Modular Calculator | `set1/n2-calculator` |
-| N3 | File Manager | `set1/n3-file-manager` |
+| N1 | Project Setup and Package Management | [set1/n1-setup](set1/n1-setup) |
+| N2 | Modular Calculator | [set1/n2-calculator](set1/n2-calculator) |
+| N3 | File Manager with fs and path | [set1/n3-file-manager](set1/n3-file-manager) |
 
-## Set 2 Activities
+### Set 2
 
 | Activity | Description | Folder |
 |---|---|---|
-| N4 | Basic HTTP Server | `set2/n4-server` |
-| N5 | REST API and CRUD Operations | `set2/n5-api` |
-| N6 | Middleware Implementation | `set2/n6-middleware` |
+| N4 | Basic HTTP Server | [set2/n4-server](set2/n4-server) |
+| N5 | REST-style API | [set2/n5-api](set2/n5-api) |
+| N6 | Middleware and API Testing | [set2/n6-middleware](set2/n6-middleware) |
 
 ---
 
-## N1 - Node.js Setup
+# Set 1
+
+## N1 - Project Setup and Package Management
 
 **Description:**  
-This activity demonstrates how to set up and run a basic Node.js project using npm. It also displays the student's personal information and course details in the terminal.
+Project initialized with npm, with a regular dependency, a development dependency, and a start script that prints a message with my name.
 
 **How to Run:**
 
 ```powershell
 cd set1/n1-setup
+npm install
 npm start
-```
-
-**Example Output:**
-
-```text
-Node.js Project Successfully Started!
-Name: VILA, KEVIN V.
-Section: IV-BSIT C
-ELEC 3 - Node.js Programming
 ```
 
 **Screenshot:**
 
-![N1 Output](set1/n1-setup/screenshots/screenshot_n1.png)
+![N1 Output](set1/n1-setup/screenshots/n1_screenshot.png)
 
 ---
 
 ## N2 - Modular Calculator
 
 **Description:**  
-This activity demonstrates modular programming in Node.js by separating calculator operations, formatting, and the main program into different JavaScript files.
+A command-line calculator split into custom modules (`operations.js` and `formatter.js`), using `process.argv` and a built-in module. It shows clear errors for division by zero and unknown operations.
 
 **How to Run:**
 
@@ -64,79 +60,38 @@ cd set1/n2-calculator
 node index.js add 12 8
 ```
 
-**Example Output:**
-
-```text
-12 + 8 = 20
-```
-
-**Other Examples:**
-
-```powershell
-node index.js subtract 12 8
-node index.js multiply 12 8
-node index.js divide 12 8
-```
-
 **Screenshot:**
 
-![N2 Output](set1/n2-calculator/screenshots/screenshot_n2.png)
+![N2 Output](set1/n2-calculator/screenshots/n2_screenshot.png)
 
 ---
 
-## N3 - File Manager
+## N3 - File Manager with fs and path
 
 **Description:**  
-This activity demonstrates file management operations using Node.js. It allows users to create, read, update, list, and delete text files through the command line.
+A command-line file manager that creates, reads, updates, deletes, and lists text files stored in the `files` folder, using the `fs` and `path` modules.
 
 **How to Run:**
 
 ```powershell
 cd set1/n3-file-manager
-```
-
-**Examples:**
-
-**1. Create a file:**
-
-```powershell
-node index.js create test.txt This is my N3 test file
-```
-
-**2. Read a file:**
-
-```powershell
-node index.js read test.txt
-```
-
-**3. Update a file:**
-
-```powershell
-node index.js update test.txt This is the updated version
-```
-
-**4. List all files:**
-
-```powershell
+node index.js create notes.txt "Hello"
+node index.js read notes.txt
 node index.js list
-```
-
-**5. Delete a file:**
-
-```powershell
-node index.js delete test.txt
 ```
 
 **Screenshot:**
 
-![N3 Output](set1/n3-file-manager/Screenshots/screenshot_n3.png)
+![N3 Output](set1/n3-file-manager/screenshots/n3_screenshot.png)
 
 ---
+
+# Set 2
 
 ## N4 - Basic HTTP Server
 
 **Description:**  
-This activity demonstrates how to create a basic HTTP server using Node.js. The server listens on port 8000 and displays a simple HTML home page containing the student's information.
+A basic HTTP server built with Node.js. It listens on port 8000, shows a home page with my name and section, and returns a 404 page for unknown URLs.
 
 **How to Run:**
 
@@ -145,7 +100,7 @@ cd set2/n4-server
 node index.js
 ```
 
-**Test URL:**
+**Access the Server:**
 
 ```text
 http://localhost:8000/
@@ -157,10 +112,10 @@ http://localhost:8000/
 
 ---
 
-## N5 - REST API and CRUD Operations
+## N5 - REST-style API
 
 **Description:**  
-This activity demonstrates how to build a REST-style API using Node.js. It performs Create, Read, Update, and Delete (CRUD) operations on student records using HTTP requests.
+A REST-style API built with Node.js and the HTTP module. It performs CRUD operations (Create, Read, Update, Delete) on student records.
 
 **How to Run:**
 
@@ -169,12 +124,14 @@ cd set2/n5-api
 node index.js
 ```
 
+The server runs at `http://localhost:8001`.
+
 **API Endpoints:**
 
 | Method | Endpoint | Description |
 |---|---|---|
 | GET | `/api/students` | Retrieve all students |
-| POST | `/api/students` | Add a student |
+| POST | `/api/students` | Add a new student |
 | GET | `/api/students/:id` | Retrieve a student by ID |
 | PUT | `/api/students/:id` | Update a student |
 | DELETE | `/api/students/:id` | Delete a student |
@@ -183,7 +140,7 @@ node index.js
 
 ```json
 {
-  "name": "Kevin Vila",
+  "name": "Adrian Romeo",
   "course": "BSIT"
 }
 ```
@@ -198,10 +155,10 @@ node index.js
 
 ---
 
-## N6 - Middleware Implementation
+## N6 - Middleware and API Testing
 
 **Description:**  
-This activity demonstrates middleware implementation in Node.js. It uses logger middleware and JSON middleware to process incoming requests before passing them to the appropriate API routes.
+The N5 API extended with middleware. The logger middleware prints the date, HTTP method, and URL of each request in the terminal, and the JSON middleware sets the `Content-Type: application/json` header for all API responses. Both call `next()`.
 
 **How to Run:**
 
@@ -210,12 +167,14 @@ cd set2/n6-middleware
 node index.js
 ```
 
+The server runs at `http://localhost:8002`.
+
 **API Endpoints:**
 
 | Method | Endpoint | Description |
 |---|---|---|
 | GET | `/api/students` | Retrieve all students |
-| POST | `/api/students` | Add a student |
+| POST | `/api/students` | Add a new student |
 | GET | `/api/students/:id` | Retrieve a student by ID |
 | PUT | `/api/students/:id` | Update a student |
 | DELETE | `/api/students/:id` | Delete a student |
@@ -248,7 +207,7 @@ node index.js
 
 ## Repository Organization
 
-The repository contains my Node.js programming activities and exercises for ELEC 3. Each activity is organized into its own folder with the corresponding source code and screenshots.
+The repository contains my Node.js programming activities for ELEC 3. Each activity has its own folder with the source code and screenshots.
 
 **Set 1** covers Node.js setup, modular programming, calculator operations, and file management.
 
@@ -256,4 +215,4 @@ The repository contains my Node.js programming activities and exercises for ELEC
 
 ---
 
-**ELEC 3 - Node.js Programming | IV-BSIT C**
+**ELEC 3 - Node.js | IV-BSIT C**
